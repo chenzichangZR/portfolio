@@ -2,10 +2,12 @@ name: Publish Design Portfolio
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'public/**'
+      - '.github/workflows/deploy.yml'
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -20,52 +22,9 @@ jobs:
     steps:
       - name: Check out portfolio
         uses: actions/checkout@v6
-      - name: Import verified website files
-        shell: bash
-        run: |
-          python3 - <<'PYTHON'
-          from pathlib import Path
-          from urllib.request import Request, urlopen
-          from concurrent.futures import ThreadPoolExecutor
-          import hashlib, json, time
-          base = "https://zichang-chen-selected-work-2026.valiantbeech8.chatgpt.site/"
-          manifest = json.loads('[{"path":"404.html","sha256":"3592ee2893aad1ca698d938aea94ed0cbe50f1ac7e6b433cdf9fa8c78202cfb8"},{"path":"about.html","sha256":"861276a6ec30937e70954cef81647d8ceb21083c88b1b70d043fa86ae8d8387c"},{"path":"app.js","sha256":"5eb4cd6fb58cc116cc8dcb1c82c71943ddabf87f5627a895a416ee01748bee94"},{"path":"ashes-to-ashes.html","sha256":"f17c691ee303a01c4fc588f80a9b54d1ee86fbb03d350ce99b1bc582a6d467f3"},{"path":"assets/ashes-interface.jpg","sha256":"7e16b0eb2e598b305d8bbcbb6277aeaa7c69564cca7c2acfee03d31eb4543454"},{"path":"assets/ashes-object.jpg","sha256":"73c3bb1ea609cba4595868980575bd0753174a33bc30e427af590f996eeb95e7"},{"path":"assets/birds-scene.jpg","sha256":"23f0272cc96dc14682b306fece6dabe50140626a08304d608a916e6b5d9cc1bf"},{"path":"assets/birds-world.jpg","sha256":"436ee453441abd75504e43df2cc242828ed23bf013c062fd9a2a2b374c5652a9"},{"path":"assets/chen-zichang-portfolio.pdf","sha256":"7370416759615965632fd24d51d5ac200ff6e748b92b19b5ddbe264cf7746088"},{"path":"assets/cover-ashes.jpg","sha256":"3ff9e19082d9bd82bd80a4ba6dd8a7bbfdeb6eda49e7a07c6b9b89dceeed489c"},{"path":"assets/cover-birds.jpg","sha256":"7eaed50a20122b9c1589b4284789eb78c3e05235f656f5576f429070ff5aa59c"},{"path":"assets/cover-enamel.jpg","sha256":"1a5d007ead988b36b4201369943276cbe7f8f8a735f008ac240aae8115475fad"},{"path":"assets/cover-sun.jpg","sha256":"1a3c2c94027de9f2b63f3c51e5311a2ac377c9090680c302129108a8046bd56a"},{"path":"assets/enamel-object.jpg","sha256":"f9757d50cac2c288c7512d8d6cebc9687c12e54b994f0404238c39e91d94e97f"},{"path":"assets/favicon.svg","sha256":"2ff193e6bebc48b02c1fc1d99b09157b1e40d0d162ad36d284030a508a6ffdee"},{"path":"assets/other-drawings.jpg","sha256":"8c385fae413b227e9c68fe783a2f46e19cb873f04cbad7014f3cc4393b4019e2"},{"path":"assets/page-01.jpg","sha256":"8f49a037f35f235ea9cd3b98237ce98f417abb21778a884e5545cdbc223ee418"},{"path":"assets/page-02.jpg","sha256":"757ae10e74af7d0eaa84647eb18f5f409f2b843377e33d6403c610883b2627ed"},{"path":"assets/page-03.jpg","sha256":"cac9690e2a766a5f49f31fe5721779a08d4c2007ce9311a1515cd93ff7e1a8f9"},{"path":"assets/page-04.jpg","sha256":"2ede9c31033172e770959ebf018f2ec01a0ec8b065119e24e145a02649265db1"},{"path":"assets/page-05.jpg","sha256":"207b2f6c980329cbabc39563dac736a982089d9e5d925edd477c2f006dc9e873"},{"path":"assets/page-06.jpg","sha256":"6b2622f5e9581373ea175f0c75e9ec413c747a70db41f00c242bd4dae0a94739"},{"path":"assets/page-07.jpg","sha256":"1342f69710362dedc6491cab0badc0a8c502be719daf9454f856b471fece237b"},{"path":"assets/page-08.jpg","sha256":"7d0fd51a4d884b98bcba2134fd9ce4c4f0155454259b92d5110ccc403179fdb1"},{"path":"assets/page-09.jpg","sha256":"f1460661040007a091e855a8d7b7d1bec736e8bbce457b35e57cfa40ac46d222"},{"path":"assets/page-10.jpg","sha256":"8cdc3aeb962af1687f0ed36eec16e7de30a1646463111a8f138e333872d9ca9e"},{"path":"assets/page-11.jpg","sha256":"b7408b91df0537f8589f41b54e850e92c690b6538592acdbee16d65d57034fd8"},{"path":"assets/page-12.jpg","sha256":"6cd84c28e9a140d25aa07372449c8d4e74fe9f765ec3a3559752be16cf822794"},{"path":"assets/page-13.jpg","sha256":"182394e1f26d6a2b959384224dcd35e6e7803b8bf75c8999251f66116d4bea3d"},{"path":"assets/page-14.jpg","sha256":"866f24d1ad340eaf10d8855d14ac48383ef413ddd1a527612530d053e3a9743a"},{"path":"assets/page-15.jpg","sha256":"a72bd794bcd091333acf464d762ad80171820e0c11c2111dbcae62bd1224a2dc"},{"path":"assets/page-16.jpg","sha256":"091ad78f48515e9b9f14dda7b1831265d6bcf8523c7791f18ed36462ce0666e0"},{"path":"assets/page-17.jpg","sha256":"b3d7265de52a589fb93b3272ff3c1e68da99220fd3b68193444d57b1ac2c0155"},{"path":"assets/page-18.jpg","sha256":"42e00f31219eadbfcdc99e0fc7e0bf7936894e47c65db19402cc961318a80482"},{"path":"assets/page-19.jpg","sha256":"d5bea89ecab0c97c645e2503ce79a71384eb385fd35a77e971b0e6f66179dbab"},{"path":"assets/page-20.jpg","sha256":"95012777efddd117edb1a4688660f4df001a361edbba0951b148657a4c3e1f39"},{"path":"assets/sun-object.jpg","sha256":"c5e2bfa34dda2b45a328bd41901e9b54fed4d3bbd026f521cd39dd6ae71b25ea"},{"path":"assets/work-camera.jpg","sha256":"4d41e0f6258e8ca6848108aae3b1bbd06befc5ea691482b5b43fe82b8439118b"},{"path":"assets/work-painting.jpg","sha256":"57df4f32ea6e8b59ff2be54fdbcefdda38a61eba9fc1eb7fbaf5156b6b133e70"},{"path":"assets/work-paper.jpg","sha256":"2e3921c66e8e73f4da68232174f13bf0c86f35abcd6b1cd1698f5b5f49180d80"},{"path":"assets/work-pencil.jpg","sha256":"75e9cd5bd4fbe2a0146c1a6341c34364f487e892a10a4ae3fb5cf488795c48d0"},{"path":"assets/zichang-chen-resume.pdf","sha256":"e354210c79b9693a0a79ce619a949b285d4121dfc011abe668bffff3b8b80152"},{"path":"burning-for-aesthetics.html","sha256":"f4fc94a1957a9da49b0c9e5cdeafcfbe58b4a5aa880cd65acd6ddbc4d2b102cc"},{"path":"camera-model.html","sha256":"a686690546599dfc4f9eefe5a75accbd38ab574a4516fedbef8b73fa9ec4c951"},{"path":"chained-to-the-sky.html","sha256":"716adfb4a9b81c001396a961e3ad498fe5788c0d55962548e3cd76e3a9b66a8d"},{"path":"index.html","sha256":"99dbd474814b80b491f957737baa3a0ce476d8ad4566cb2485f173aa88ee2459"},{"path":"other-works.html","sha256":"6c016419bb68c8ff9711ce15aedfb1c0f87e21467ab3128b14adf512d2a9252b"},{"path":"other-works.json","sha256":"8c2c580b760859254354bdfdea0383eac1654cedcf8a263aa46aa6b60e83d3fe"},{"path":"paper-composition.html","sha256":"d148e09cc356682c190b5fd93d251b5ec40fe85147ee511a99fc3c86b9108fd0"},{"path":"pencil-drawing.html","sha256":"109e9e7c9ee2e7d994686af1a7abc1d7c682a125d7ba36b2d525e689edf10a6a"},{"path":"projects.json","sha256":"ea679015c361a44592615adfd682150b0c3ab01c0e6e8b9b553919381e558161"},{"path":"resume.html","sha256":"1aebdf5d6c5538c3072048a26568332b0616d05612e241f8ae5d58538f0831af"},{"path":"still-life-painting.html","sha256":"c03e151674939fca1973b0948328c1e43ef40720fdf25c021e522028d7e3752c"},{"path":"styles.css","sha256":"e43ecc1dc8fadc4a68c2db1b0efe0c26c8f6f4f3fc051fb62c356e406e62ce35"},{"path":"sun-candy-machine.html","sha256":"4e0f5803016b3f3ebf129a8c105b326a1568f42549b5fb84854c5dbc3f65df8e"}]')
-          output = Path("public")
-          output.mkdir(exist_ok=True)
-          def download(item):
-              path = output / item["path"]
-              if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]:
-                  return
-              path.parent.mkdir(parents=True, exist_ok=True)
-              for attempt in range(3):
-                  try:
-                      request = Request(base + item["path"] + "?v=2", headers={"User-Agent":"PortfolioVerification/1.0"})
-                      with urlopen(request, timeout=90) as response:
-                          data = response.read()
-                      if hashlib.sha256(data).hexdigest() != item["sha256"]:
-                          raise RuntimeError("Unexpected source content: " + item["path"])
-                      path.write_bytes(data)
-                      return
-                  except Exception:
-                      if attempt == 2: raise
-                      time.sleep(2 ** attempt)
-          with ThreadPoolExecutor(max_workers=3) as pool:
-              list(pool.map(download, manifest))
-          (output / ".nojekyll").touch()
-          print("Verified website files:", len(manifest))
-          PYTHON
-      - name: Retain the website in this repository
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public
-          if ! git diff --cached --quiet; then
-            git commit -m "Import complete design portfolio"
-            git push
-          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload website
+      - name: Upload complete website
         uses: actions/upload-pages-artifact@v4
         with:
           path: public
