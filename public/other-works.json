@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "pencil-drawing",
+    "title": "Monochrome Drawing",
+    "category": "Drawing",
+    "image": "work-pencil.jpg",
+    "date": "January 2023",
+    "medium": "Black pencil on cardboard",
+    "desc": "A black-and-white drawing exploring eyes, organic shapes, stippled textures, and contrasting areas of light and dark.",
+    "alt": "Black and white pencil artwork with expressive eyes, organic shapes and dotted textures"
+  },
+  {
+    "slug": "still-life-painting",
+    "title": "Still Life Painting",
+    "category": "Painting",
+    "image": "work-painting.jpg",
+    "date": "May 2024",
+    "medium": "Acrylic paint on wood",
+    "desc": "A colorful still life built around a plate of food, fruit, and patterned surfaces, exploring color relationships and everyday objects.",
+    "alt": "Bright acrylic still life painting of a plate of food, orange slices and a striped tablecloth"
+  },
+  {
+    "slug": "camera-model",
+    "title": "Camera Model",
+    "category": "3D Modeling",
+    "image": "work-camera.jpg",
+    "date": "March 2023",
+    "medium": "Rhinoceros (Rhino) · KeyShot",
+    "desc": "A digital camera modeling and rendering study, focusing on the form, controls, lens, and material appearance of a familiar object.",
+    "alt": "Rendered black Sony mirrorless camera model with detailed lens and top controls"
+  },
+  {
+    "slug": "paper-composition",
+    "title": "Paper Composition",
+    "category": "3D Composition",
+    "image": "work-paper.jpg",
+    "date": "July 2024",
+    "medium": "Paper · Scissors",
+    "desc": "A three-dimensional paper study exploring repeated cut forms, layered geometry, and the relationship between solid and empty space.",
+    "alt": "White architectural paper sculpture made from repeated geometric cut and folded shapes"
+  }
+]

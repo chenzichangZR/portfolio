@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "ashes-to-ashes",
+    "title": "Ashes to Ashes",
+    "category": "Interaction Design",
+    "filter": "interaction",
+    "date": "May–July 2024",
+    "image": "ashes-interface.jpg",
+    "alt": "Purple and black mobile interface designs for the Ashes to Ashes memorial service",
+    "tag": "Memory, made tangible.",
+    "description": "A memorial service concept pairing crystal keepsakes with a companion app, exploring how design can support remembrance after the loss of a pet.",
+    "challenge": "How might a physical keepsake and a digital service create a more personal way to remember a companion animal?",
+    "approach": "Beginning with a personal experience of pet loss, I interviewed pet owners about grief and the objects they keep. I explored crystal forms, developed an ordering journey, and tested the app’s navigation with wireframes.",
+    "outcome": "The project brings together a crystal keepsake prototype and an app concept for selecting materials, following an order, and finding guidance. It is a design exploration rather than a commercial service.",
+    "methods": "Interviews · Material experiments · Wireframing · Usability exploration",
+    "pages": [
+      [
+        2,
+        "Where the project began",
+        "The original opening board introduces the personal story and early research."
+      ],
+      [
+        3,
+        "Listening to pet owners",
+        "Interviews explored grief, memories, and meaningful objects."
+      ],
+      [
+        4,
+        "Exploring physical form",
+        "Material trials documented the development of the crystal objects."
+      ],
+      [
+        5,
+        "Connecting object and service",
+        "Wireframes and interface studies map the companion app journey."
+      ],
+      [
+        6,
+        "A keepsake in everyday life",
+        "The final objects and storyboard describe the intended experience."
+      ]
+    ],
+    "detailImage": "ashes-object.jpg",
+    "video": null,
+    "cover": "cover-ashes.jpg"
+  },
+  {
+    "slug": "sun-candy-machine",
+    "title": "Sun Candy Machine",
+    "category": "Installation Design",
+    "filter": "installation",
+    "date": "March–May 2024",
+    "image": "sun-object.jpg",
+    "alt": "An illuminated handmade candy machine with a transparent globe and the words see the light",
+    "tag": "A small piece of sunlight.",
+    "description": "A speculative installation that imagines sunlight as something to collect, carry, and share in a future underground city.",
+    "challenge": "What might access to sunlight feel like in a fictional future where people live underground?",
+    "approach": "I translated a future scenario into a familiar interaction: a candy machine that offers a little light. Sketches, paper folding, physical model making, and a storyboard helped connect the object to an everyday ritual.",
+    "outcome": "A handmade illuminated installation uses a transparent globe, a turning mechanism, and glowing details to give the fictional service a physical presence.",
+    "methods": "Speculative design · Storyboarding · Physical prototyping · Model making",
+    "pages": [
+      [
+        7,
+        "Imagining an underground future",
+        "The opening board establishes the scenario and the inspiration for the installation."
+      ],
+      [
+        8,
+        "From scenario to form",
+        "Early form studies connect the candy metaphor to the installation."
+      ],
+      [
+        9,
+        "Making the mechanism",
+        "Models and workshop photographs document the physical prototype."
+      ],
+      [
+        10,
+        "Designing the encounter",
+        "A storyboard follows an underground resident discovering the object."
+      ],
+      [
+        11,
+        "The finished installation",
+        "Warm light and a familiar dispensing form bring the imagined experience to life."
+      ]
+    ],
+    "detailImage": null,
+    "video": null,
+    "cover": "cover-sun.jpg"
+  },
+  {
+    "slug": "burning-for-aesthetics",
+    "title": "Burning for Aesthetics",
+    "category": "Installation Design",
+    "filter": "installation",
+    "date": "July–October 2024",
+    "image": "enamel-object.jpg",
+    "alt": "Three circular wooden frames holding colorful enamel inspired floral patterns",
+    "tag": "Making transformation visible.",
+    "description": "An interactive installation inspired by enamel craft, using layered materials and rotating polarizers to explore changing color.",
+    "challenge": "How can an installation bring attention to the transformation within a craft process, alongside its finished appearance?",
+    "approach": "After experiencing enamel making, I focused on its changing colors. I experimented with adhesive tape, layered patterns, and polarizing sheets, then developed circular frames that invite viewers to turn and observe.",
+    "outcome": "The final installation translates the visual idea of enamel firing into an optical interaction. Prototype revisions addressed bubbles, material layering, and the clarity of the changing patterns.",
+    "methods": "Craft research · Optical experiments · Material testing · Iterative prototyping",
+    "pages": [
+      [
+        12,
+        "An encounter with enamel",
+        "The project began with the colors and processes of enamel craft."
+      ],
+      [
+        13,
+        "Translating color into interaction",
+        "Layered materials and rotating polarizers form the optical concept."
+      ],
+      [
+        14,
+        "Learning through making",
+        "Tests and revisions address assembly and the visibility of patterns."
+      ],
+      [
+        15,
+        "The final interaction",
+        "Circular frames present the completed material and color exploration."
+      ]
+    ],
+    "detailImage": null,
+    "video": "https://youtu.be/6-cvSh1NHV0",
+    "cover": "cover-enamel.jpg"
+  },
+  {
+    "slug": "chained-to-the-sky",
+    "title": "Chained to the Sky",
+    "category": "Game Design",
+    "filter": "game",
+    "date": "May–July 2024",
+    "image": "birds-scene.jpg",
+    "alt": "A colorful illustrated bird migration game scene with forest, river, mountains and a yellow bird",
+    "tag": "See the journey through their eyes.",
+    "description": "An illustrated game concept that invites players to guide migrating birds through changing landscapes and human-made obstacles.",
+    "challenge": "How might a game help players notice the risks that birds encounter during migration?",
+    "approach": "I connected route planning with illustrated environments, characters, and narrative encounters. Flowcharts explored choices around food, water, rest, and obstacles; map revisions expanded the world beyond the forest.",
+    "outcome": "A game prototype combines a hand-drawn visual world with migration routes and story events. The project documents character development, scene iteration, gameplay structure, and a recorded demonstration.",
+    "methods": "Game systems · Character design · Environment illustration · Prototyping",
+    "pages": [
+      [
+        16,
+        "The migration story",
+        "The original opening board records the environmental context and research."
+      ],
+      [
+        17,
+        "Turning a journey into choices",
+        "A gameplay flowchart connects routes, resources, and encounters."
+      ],
+      [
+        18,
+        "Building an illustrated world",
+        "Character sketches and map studies show the visual development."
+      ],
+      [
+        19,
+        "The game prototype",
+        "Final screens show the migration journey and environmental encounters."
+      ]
+    ],
+    "detailImage": "birds-world.jpg",
+    "video": "https://youtu.be/ShO-SbQyx60",
+    "cover": "cover-birds.jpg"
+  }
+]
